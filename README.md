@@ -130,6 +130,21 @@ src/
 examples/
   hello.va    # Sample program demonstrating v0.1 features
   v02_demo.va # Sample program demonstrating v0.2 features
+playground/   # Client-side React + Vite + Tailwind web playground (BYOK Gemini)
+```
+
+## Web Playground
+
+Run the browser playground locally (100% client-side, reusing `src/lexer.ts` and `src/parser.ts`):
+
+```bash
+cd playground && npm install && npm run dev
+```
+
+Build for deployment (Cloudflare Pages / Vercel, outputting to `playground/dist`):
+
+```bash
+cd playground && npm run build
 ```
 
 ## Development
