@@ -1,0 +1,43 @@
+// examples/v02_demo.va
+// Demonstrates VA v0.2 features: lists, indexing, loops, functions, and structured JSON AI output.
+
+use ai "gemini-2.5-flash" fallback "gemini-2.0-flash"
+
+// 1. Lists, indexing, and properties
+set fruits = ["apple", "banana", "cherry"]
+show "First fruit: " + fruits[0]
+show "Total fruits: " + fruits.length
+
+// 2. Push to list and iterate with `for ... in`
+fruits.push("mango")
+show "All fruits:"
+for fruit in fruits
+  show "- " + fruit
+end
+
+// 3. Repeat loop
+show "Countdown cheer:"
+repeat 3 times
+  show "Hip hip hooray!"
+end
+
+// 4. Functions with `define` and `return` (async under the hood, so `ask` works inside!)
+define greet(name)
+  return "Hello, " + name + "! Welcome to VA v0.2."
+end
+
+set message = greet("Vishnu")
+show message
+
+// 5. Structured JSON AI output (`ask ... as json`)
+// Export GEMINI_API_KEY and set runJsonAi = true to execute the live Gemini call.
+set runJsonAi = false
+if runJsonAi == true then
+  set plan = ask "Return a JSON object with keys 'topic' (string) and 'steps' (array of 3 short strings) for learning VA." as json
+  show "Topic: " + plan.topic
+  for step in plan.steps
+    show "  * " + step
+  end
+else
+  show "JSON AI call skipped. Set runJsonAi = true and export GEMINI_API_KEY to try it."
+end

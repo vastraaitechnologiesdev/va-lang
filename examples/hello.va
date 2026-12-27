@@ -1,0 +1,29 @@
+// examples/hello.va
+// Demonstrates all VA v0.1 language features.
+
+// 1. Configure the active AI model and optional fallback
+use ai "gemini-2.5-flash" fallback "gemini-2.0-flash"
+
+// 2. Variables and basic output
+set language = "VA"
+set version = 0.1
+show "Welcome to " + language + " v" + version + "!"
+
+// 3. Arithmetic and conditionals
+set score = 42
+if score >= 40 then
+  show "Great score: " + score
+else
+  show "Keep practicing!"
+end
+
+// 4. Calling the AI model with `ask`
+// Export GEMINI_API_KEY in your shell to run the live Gemini API request:
+//   export GEMINI_API_KEY="your-api-key"
+set useLiveAi = false
+if useLiveAi == true then
+  set reply = ask "Explain why beginner-friendly programming languages matter in one sentence."
+  show "AI Response: " + reply
+else
+  show "AI call skipped. Set useLiveAi = true and export GEMINI_API_KEY to try it."
+end

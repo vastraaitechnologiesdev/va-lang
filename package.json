@@ -1,0 +1,36 @@
+{
+  "name": "va-lang",
+  "version": "0.2.0",
+  "description": "VA — An AI-Native, beginner-friendly programming language that transpiles to JavaScript.",
+  "main": "dist/cli.js",
+  "bin": {
+    "va": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node --test dist/test/*.test.js",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "programming-language",
+    "ai-native",
+    "transpiler",
+    "gemini",
+    "cli",
+    "va"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
